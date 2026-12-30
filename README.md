@@ -21,4 +21,5 @@ My solutions to LeetCode problems, written in Java.
 
 ## Conventions
 
+- [Contributing](CONTRIBUTING.md): how to add, test, and submit a solution.
 - File name: <problem_slug>.java
