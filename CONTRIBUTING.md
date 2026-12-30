@@ -1,17 +1,21 @@
 # Contributing
 
-Use Java 21 and Maven. Work on one problem per branch.
+Use Java 21, Maven and Bash. Run commands from the repository root.
 
-## Solve and test
+## Daily practice
 
-1. Switch to `main` and run `git pull --ff-only`. Create a branch from the updated `main` named `solve/<problem-number>-<problem-name>` (e.g. `solve/0001-two-sum`). Never commit directly to `main`.
-2. Add the solution in `src/main/java` and a matching JUnit 5 test in `src/test/java` (e.g. `TwoSum.java` and `TwoSumTest.java`).
-3. Cover all problem examples and add your own edge cases. When feasible, compare the solution against a brute-force implementation on small random inputs.
-4. Run `mvn -B verify` from the repository root. Once the tests pass, submit the solution to LeetCode. Local tests do not replace LeetCode's hidden tests.
+1. Switch to `main` and run `git pull --ff-only`. Create one branch per problem from the updated `main`: `solve/<number>-<slug>` (e.g. `solve/0001-two-sum`). Never commit directly to `main`.
+2. Run `./scripts/new-problem.sh 0015 3sum ThreeSum` for 3Sum. Substitute the four-digit ID, LeetCode slug and Java class name for your problem. The script creates `src/main/java/ThreeSum.java` and `src/test/java/ThreeSumTest.java` without overwriting files or changing Git.
+3. Write JUnit 5 tests before or alongside the solution. Replace the failing placeholder with the problem examples, add your own edge cases and, when feasible, compare small random inputs against brute force with a fixed seed.
+4. Implement the solution and fill in its header. Run `mvn -B verify`. Once it passes, submit to LeetCode. Local tests do not replace LeetCode's hidden tests.
 
-## Open and merge a pull request
+## Before opening a pull request
 
-1. Update the [Progress](README.md#progress) counts and add a row to the [Solutions](README.md#solutions) table.
-2. Write commit messages in English using Conventional Commits, e.g. `feat: solve Two Sum`.
-3. Open a pull request only after LeetCode returns **Accepted**.
-4. Merge only when GitHub Actions CI passes. Delete the branch after merging.
+1. Add a [Solutions](README.md#solutions) row with the Java link, complexity and a one-line **Approach**. Update [Progress](README.md#progress) by difficulty and link the test under one primary pattern.
+2. Copy the [note template](docs/templates/problem-note.md) to `docs/<number>-<slug>.md`. Explain the key decision and set a review date.
+3. Run `./scripts/check-links.sh` to check local file links in both guides, then `mvn -B verify`. Fix any failures before opening a PR.
+4. Use Conventional Commits in English, e.g. `feat: solve 3Sum`. Open a PR only after LeetCode returns **Accepted**. Merge only when GitHub Actions CI passes, then delete the branch.
+
+## Weekly review
+
+Re-solve due problems without looking at the code. Record what you missed in the [review log](docs/review-log.md) and set the next review date in each note.
